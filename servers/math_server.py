@@ -1,5 +1,6 @@
-from mcp.server.mcpserver import MCPServer  # MCP SDK v2 (v1 called this FastMCP)
+from mcp.server.mcpserver import MCPServer
 
+# FastMCP got renamed to MCPServer in v2, took me a while to figure out
 mcp = MCPServer("math")
 
 
@@ -16,4 +17,5 @@ def multiply(a: float, b: float) -> float:
 
 
 if __name__ == "__main__":
-    mcp.run()  # talks over stdin/stdout ("stdio transport") - never print() to stdout here
+    # runs on stdio, dont use print here it breaks the conection
+    mcp.run()

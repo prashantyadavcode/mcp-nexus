@@ -15,6 +15,7 @@ def now(timezone: str = "UTC") -> str:
 @mcp.tool()
 def days_between(start: str, end: str) -> int:
     """Number of days between two dates in YYYY-MM-DD format."""
+    # dates come as string so convert them first
     return (date.fromisoformat(end) - date.fromisoformat(start)).days
 
 

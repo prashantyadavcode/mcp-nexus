@@ -3,6 +3,8 @@ from pathlib import Path
 from mcp.server.mcpserver import MCPServer
 
 mcp = MCPServer("notes")
+
+# notes get saved as txt files in the notes folder
 NOTES_DIR = Path(__file__).parent.parent / "notes"
 NOTES_DIR.mkdir(exist_ok=True)
 

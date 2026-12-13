@@ -4,7 +4,7 @@ import os
 from openai import AsyncOpenAI
 from hub import MCPHub, SERVERS
 
-# ---- Pick a provider: change ONE line to switch ----
+# all these are free, just change PROVIDER to switch
 PROVIDERS = {
     "groq":       ("https://api.groq.com/openai/v1",                          "GROQ_API_KEY",       "openai/gpt-oss-120b"),
     "gemini":     ("https://generativelanguage.googleapis.com/v1beta/openai/", "GEMINI_API_KEY",     "gemini-2.5-flash"),
@@ -13,6 +13,7 @@ PROVIDERS = {
 PROVIDER = "groq"
 
 BASE_URL, KEY_ENV, MODEL = PROVIDERS[PROVIDER]
+# so it dosent loop forever
 MAX_TURNS = 10
 
 SYSTEM = """You are a helpful agent. You have tools from several servers;
@@ -37,10 +38,10 @@ async def run_agent(hub: MCPHub, task: str) -> str:
         )
         msg = resp.choices[0].message
 
-        if not msg.tool_calls:                      # plain text = final answer
+        # no tool calls means its the final answer
+        if not msg.tool_calls:
             return msg.content
 
-        # Save the assistant's turn (including its tool-call requests) to history
         messages.append({
             "role": "assistant",
             "content": msg.content,
@@ -50,16 +51,18 @@ async def run_agent(hub: MCPHub, task: str) -> str:
         for call in msg.tool_calls:
             name = call.function.name
             try:
-                args = json.loads(call.function.arguments or "{}")   # OpenAI format sends a JSON *string*
+                # arguments come as json string here, not dict like ollama
+                args = json.loads(call.function.arguments or "{}")
             except json.JSONDecodeError:
                 args = {}
             print(f"  [turn {turn}] → {name}({args})")
             text, is_error = await hub.call(name, args)
             print(f"             ← {'ERROR: ' if is_error else ''}{text[:200]}")
 
+            # tool_call_id is needed or the api gives error
             messages.append({
                 "role": "tool",
-                "tool_call_id": call.id,                # links the result to the request
+                "tool_call_id": call.id,
                 "content": f"ERROR: {text}" if is_error else text,
             })
 

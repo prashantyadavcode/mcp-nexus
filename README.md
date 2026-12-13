@@ -192,14 +192,3 @@ Each new `you>` line starts a fresh conversation, because `run_agent` builds a n
 The key lives in an environment variable (`export GROQ_API_KEY=...`) and is read with `os.environ`, so it never ends up in a file that git can push. If a key is ever exposed (even pasted into a chat), revoke it and create a new one.
 
 ---
-
-## Next steps
-
-- [ ] Conversation memory across tasks
-- [ ] Clean exit on Ctrl+C
-- [ ] Approval prompt (`y/n`) before a tool writes anything
-- [ ] Run parallel tool calls with `asyncio.gather`
-- [ ] Add a 4th server (weather or SQLite). Only one line in `SERVERS` changes
-- [ ] Connect a ready-made MCP server (filesystem, GitHub)
-- [ ] Connect to a remote MCP server over HTTP instead of stdio
-- [ ] Use MCP **resources** and **prompts**, not just tools
